@@ -1,7 +1,9 @@
 import { Component, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
-import { UserService } from '../services/user.service';
+import { UserService } from '../../services/user.service';
+import { LoginResponse } from '../../responses/user/login.response';
+import { TokenService } from '../../services/token.service';
 
 @Component({
   selector: 'app-login',
@@ -13,7 +15,11 @@ export class LoginComponent {
   phoneNumber: string;
   password: string;
 
-  constructor(private router: Router, private userService: UserService) { 
+  constructor(
+    private router: Router, 
+    private userService: UserService,
+    private tokenService: TokenService) {
+
     this.phoneNumber = '090';
     this.password = '12345';
   }
@@ -28,8 +34,12 @@ export class LoginComponent {
     };
 
     this.userService.login(loginData).subscribe({
-      next: (response: any) => {
+      next: (response: LoginResponse) => {
         debugger;
+        const { token } = response; // destructuring to get the token from the response
+        this.tokenService.setToken(token); // store the token using TokenService
+
+        console.log('Login successful. Token:', token);
         // this.router.navigate(['/home']);
       },
       complete: () => {

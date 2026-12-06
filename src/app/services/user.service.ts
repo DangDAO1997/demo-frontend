@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { RegisterDto } from '../dtos/user/register.dto';
 import { Observable } from 'rxjs';
 import { LoginDTO } from '../dtos/user/login.dto';
-import { environment } from '../enviroments/enviroment';
+import { environment } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +21,7 @@ export class UserService {
   private createHeaders(): HttpHeaders {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
+      // 'Accept-language': 'vi',
     });
     return headers;
   }
